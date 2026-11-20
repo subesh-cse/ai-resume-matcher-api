@@ -2,18 +2,16 @@
 
 🚀 **Live API Docs:** [https://ai-resume-matcher-api-wrqd.onrender.com/docs](https://ai-resume-matcher-api-wrqd.onrender.com/docs)
 
-An asynchronous, production-grade microservice built with **FastAPI**, **SQLModel**, and **PostgreSQL** that evaluates candidate resumes against job descriptions. It leverages a **Hybrid Scoring Engine** combining high-dimensional dense vector semantics via OpenAI embeddings with deterministic regex skill extraction.
+An asynchronous, microservice built with **FastAPI**, **SQLModel**, and **PostgreSQL** that evaluates candidate resumes against job descriptions. It leverages a **Hybrid Scoring Engine** combining high-dimensional dense vector semantics via OpenAI embeddings with deterministic regex skill extraction.
 
 ---
 
 ## 🌟 Engineering Highlights & Optimizations
 
-* **Zero-Latency In-Memory Matching:** Outbound OpenAI API latency is completely decoupled from the scoring pipeline. 1536-dimensional embeddings (`text-embedding-3-small`) are generated once during document ingestion (`/resumes/upload` and `/jobs/`) and cached as structured JSON in PostgreSQL. Runtime matching executes pure in-memory NumPy linear algebra, reducing match latency from **~2.5s down to <20ms**.
+* **Zero-Latency In-Memory Matching:** Outbound OpenAI API latency is completely decoupled from the scoring pipeline. 1536-dimensional embeddings (`text-embedding-3-small`) are generated once during document ingestion (`/resumes/upload` and `/jobs/`) and cached as structured JSON in PostgreSQL. Runtime matching executes pure in-memory NumPy linear algebra**.
 * **60/40 Hybrid Scoring Algorithm:**
   $$\text{Score} = (0.60 \times \text{Semantic Vector Similarity}) + (0.40 \times \text{Keyword Overlap Ratio})$$
 * **Multi-Tenant Security & Isolation:** Full OAuth2 password bearer authentication with bcrypt password hashing. Users can only access, query, and evaluate their own uploaded resumes and audit histories.
-* **Automated Schema Provisioning:** Idempotently initializes database tables on container startup to ensure zero-touch environment setup.
-* **Modern High-Performance Containerization:** Multi-stage build leveraging Astral's standalone `uv` binary on `python:3.12-slim-bookworm` with pre-compiled bytecode for lightning-fast container startups and minimal image footprints.
 
 ---
 
